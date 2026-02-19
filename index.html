@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta San Valentín</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#7F00FF,#fad0c4);
+  font-family: Arial, sans-serif;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  animation: aparecer 2s ease;
+}
+
+h1{
+  color:#ff81d1;
+}
+
+.heart{
+  font-size:60px;
+  animation: latido 1s infinite;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#f9a0fc;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#e63946;
+}
+
+@keyframes latido{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+@keyframes aparecer{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+.atrasado{
+  font-size:14px;
+  color:#a4161a;
+  margin-top:-10px;
+  font-style:italic;
+}
+.estrellas{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events:none;
+  z-index: 0;
+}
+
+/* Estrella individual */
+.estrella{
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: mover 10s linear infinite, brillar 2s ease-in-out infinite alternate;
+}
+
+/* Movimiento lento hacia abajo */
+@keyframes mover{
+  from{ transform: translateY(-10px); }
+  to{ transform: translateY(100vh); }
+}
+
+/* Brillo suave */
+@keyframes brillar{
+  from{ opacity:0.3; }
+  to{ opacity:1; }
+}
+
+/* Para que la tarjeta quede encima */
+.card{
+  position: relative;
+  z-index: 1;
+}
+
+.decoraciones{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dibujo{
+  position: absolute;
+  font-size: 24px;
+  animation: flotar 6s ease-in-out infinite alternate;
+}
+
+@keyframes flotar{
+  from{ transform: translateY(0px); }
+  to{ transform: translateY(-20px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heart">❤️</div>
+  <div class="estrellas"></div>
+
+  <h1>Feliz San Valentín</h1>
+  <p class="atrasado">(atrasado)</p>
+  <p>💕Que todos los días <br>
+    este lleno de momentos agradables <br>
+    y cosas bonitas para ti💕</p>
+  <button onclick="mostrar()">Haz clic aquí</button>
+  <p id="mensaje"></p>
+</div>
+
+<script>
+function mostrar(){
+  document.getElementById("mensaje").innerHTML = "Disfruta cada momento💖";
+}
+
+for(let i = 0; i < 2000; i++){
+  let estrella = document.createElement("div");
+  estrella.classList.add("estrella");
+
+  estrella.style.left = Math.random() * 100 + "vw";
+  estrella.style.top = Math.random() * 100 + "vh";
+  estrella.style.animationDuration = (5 + Math.random() * 10) + "s";
+  estrella.style.animationDelay = Math.random() * 5 + "s";
+
+  document.querySelector(".estrellas").appendChild(estrella);
+}
+
+</script>
+
+</body>
+</html>
